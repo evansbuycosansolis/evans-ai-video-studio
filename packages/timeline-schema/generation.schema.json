@@ -1,0 +1,108 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "source_asset_id": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Source Asset Id",
+      "type": "string"
+    },
+    "source_scene_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Source Scene Id"
+    },
+    "model_id": {
+      "const": "wan2.2-ti2v-5b",
+      "default": "wan2.2-ti2v-5b",
+      "title": "Model Id",
+      "type": "string"
+    },
+    "motion_prompt": {
+      "maxLength": 2000,
+      "minLength": 3,
+      "title": "Motion Prompt",
+      "type": "string"
+    },
+    "negative_prompt": {
+      "default": "static, blurry, distorted, low quality, subtitles, watermark",
+      "maxLength": 1000,
+      "title": "Negative Prompt",
+      "type": "string"
+    },
+    "resolution": {
+      "default": "1280x704",
+      "enum": [
+        "640x352",
+        "1280x704",
+        "704x1280"
+      ],
+      "title": "Resolution",
+      "type": "string"
+    },
+    "frames": {
+      "default": 121,
+      "enum": [
+        49,
+        81,
+        121
+      ],
+      "title": "Frames",
+      "type": "integer"
+    },
+    "fps": {
+      "const": 24,
+      "default": 24,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "seed": {
+      "default": 0,
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "title": "Seed",
+      "type": "integer"
+    },
+    "steps": {
+      "default": 20,
+      "maximum": 40,
+      "minimum": 10,
+      "title": "Steps",
+      "type": "integer"
+    },
+    "guidance": {
+      "default": 5,
+      "maximum": 8,
+      "minimum": 1,
+      "title": "Guidance",
+      "type": "number"
+    },
+    "parent_job_id": {
+      "anyOf": [
+        {
+          "maxLength": 100,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Parent Job Id"
+    }
+  },
+  "required": [
+    "source_asset_id",
+    "motion_prompt"
+  ],
+  "title": "GenerationRequest",
+  "type": "object"
+}

@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "AudioClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "trim_in": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Trim In",
+          "type": "number"
+        },
+        "duration": {
+          "exclusiveMinimum": 0,
+          "maximum": 3600,
+          "title": "Duration",
+          "type": "number"
+        },
+        "volume": {
+          "default": 1,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Volume",
+          "type": "number"
+        },
+        "fade_in": {
+          "default": 0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Fade In",
+          "type": "number"
+        },
+        "fade_out": {
+          "default": 0,
+          "maximum": 10,
+          "minimum": 0,
+          "title": "Fade Out",
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "media_id",
+        "duration"
+      ],
+      "title": "AudioClip",
+      "type": "object"
+    },
+    "Scene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        },
+        "start": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Start",
+          "type": "number"
+        },
+        "duration": {
+          "default": 4,
+          "maximum": 3600,
+          "minimum": 0.1,
+          "title": "Duration",
+          "type": "number"
+        },
+        "trim_in": {
+          "default": 0,
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Trim In",
+          "type": "number"
+        },
+        "animation": {
+          "default": "none",
+          "enum": [
+            "none",
+            "zoom_in",
+            "zoom_out",
+            "pan_left",
+            "pan_right"
+          ],
+          "title": "Animation",
+          "type": "string"
+        },
+        "transform": {
+          "$ref": "#/$defs/Transform"
+        },
+        "transition": {
+          "$ref": "#/$defs/Transition"
+        }
+      },
+      "required": [
+        "id",
+        "media_id"
+      ],
+      "title": "Scene",
+      "type": "object"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "properties": {
+        "fit": {
+          "default": "contain",
+          "enum": [
+            "contain",
+            "cover"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "zoom": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "title": "Transform",
+      "type": "object"
+    },
+    "Transition": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "default": "none",
+          "enum": [
+            "none",
+            "fade"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "duration": {
+          "default": 0.4,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Duration",
+          "type": "number"
+        }
+      },
+      "title": "Transition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1,
+      "default": 1,
+      "title": "Version",
+      "type": "integer"
+    },
+    "aspect": {
+      "const": "16:9",
+      "default": "16:9",
+      "title": "Aspect",
+      "type": "string"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/Scene"
+      },
+      "maxItems": 500,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "audio": {
+      "items": {
+        "$ref": "#/$defs/AudioClip"
+      },
+      "maxItems": 16,
+      "title": "Audio",
+      "type": "array"
+    }
+  },
+  "title": "Timeline",
+  "type": "object"
+}

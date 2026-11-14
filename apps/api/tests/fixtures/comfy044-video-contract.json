@@ -1,0 +1,32 @@
+{
+  "source_commit": "2c75dc1b379a59e0880619d029607af5169a62ef",
+  "source": "https://github.com/Comfy-Org/ComfyUI/blob/2c75dc1b379a59e0880619d029607af5169a62ef/comfy_extras/nodes_video.py",
+  "description": "Source-derived object_info subset, not a live capture. Unused format branches omitted.",
+  "nodes": {
+    "SaveVideo": {"input": {"required": {
+      "video": ["VIDEO", {}], "filename_prefix": ["STRING", {}],
+      "format": ["COMFY_DYNAMICCOMBO_V3", {"options": [
+        {"key": "mp4", "inputs": {"required": {
+          "codec": ["COMFY_DYNAMICCOMBO_V3", {"options": [
+            {"key": "h264", "inputs": {"required": {}, "optional": {
+              "encoding": ["COMFY_DYNAMICCOMBO_V3", {"options": [
+                {"key": "auto", "inputs": {"required": {}}},
+                {"key": "re-encode", "inputs": {"required": {"crf": ["FLOAT", {"default": 18, "min": 0, "max": 51}]}}}
+              ]}]
+            }}},
+            {"key": "auto", "inputs": {"required": {}}}
+          ]}]
+        }}}
+      ]}]
+    }, "optional": {"codec": ["COMFY_DYNAMICCOMBO_V3", {"options": [{"key": "auto", "inputs": {"required": {}}}]}]}}},
+    "CreateVideo": {"input": {
+      "required": {"images": ["IMAGE", {}], "fps": ["FLOAT", {"min": 1, "max": 120}]},
+      "optional": {"audio": ["AUDIO", {}]}
+    }},
+    "Wan22ImageToVideoLatent": {"input": {"required": {
+      "vae": ["VAE", {}], "width": ["INT", {"min": 32, "step": 32}],
+      "height": ["INT", {"min": 32, "step": 32}], "length": ["INT", {"min": 1, "step": 4}],
+      "batch_size": ["INT", {"min": 1}]
+    }, "optional": {"start_image": ["IMAGE", {}]}}}
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "comfy_version": "0.3.59",
+    "comfy_commit": "72212fef660bcd7d9702fa52011d089c027a64d8",
+    "workflow_version": "evans-wan22-ti2v-v1",
+    "id": "comfy-0.3.59",
+    "workflow_sha256": "5827345cbe6f2087a793dd06bbc66526f4904680d92a6a256c6e447109801e9c"
+  },
+  {
+    "comfy_version": "0.44.0",
+    "comfy_commit": "2c75dc1b379a59e0880619d029607af5169a62ef",
+    "workflow_version": "evans-wan22-ti2v-comfy044-v1",
+    "id": "comfy-0.44.0",
+    "workflow_sha256": "ff533ed09ee25d0a1029f67c5fb634bbad139244ba742470b43af1903d76a5fb"
+  }
+]

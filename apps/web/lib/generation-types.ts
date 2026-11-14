@@ -1,0 +1,68 @@
+export type GenerationParams = {
+  source_asset_id: string;
+  source_scene_id: string | null;
+  model_id: string;
+  motion_prompt: string;
+  negative_prompt: string;
+  resolution: string;
+  frames: number;
+  fps: number;
+  seed: number;
+  steps: number;
+  guidance: number;
+  parent_job_id: string | null;
+};
+export type GenerationJob = {
+  id: string;
+  project_id: string;
+  source_asset_id: string;
+  source_scene_id: string | null;
+  model_id: string;
+  model_version: string;
+  workflow_version: string;
+  parameters: GenerationParams;
+  provider: string;
+  remote_id: string | null;
+  status: string;
+  progress: number;
+  progress_scope: string;
+  quote: {
+    hourly_rate_usd: number | null;
+    estimated_seconds: number | null;
+    estimated_cost_usd: number | null;
+    timeout_exposure_usd: number | null;
+    requested_duration_seconds: number;
+    warning: string;
+  };
+  quote_token: string;
+  quote_expires_at: string;
+  reserved_usd: number;
+  max_cost_usd: number | null;
+  actual_cost_usd: number | null;
+  decision: string;
+  error: string | null;
+  output_asset_id: string | null;
+  output_metadata: Record<string, unknown> | null;
+  created_at: string;
+  original_url: string | null;
+};
+export type GenerationStatus = {
+  configured: boolean;
+  provider: string;
+  worker_host: string | null;
+  infrastructure: string;
+  message: string;
+  hourly_rate_usd: number | null;
+  estimated_seconds: number | null;
+  per_job_budget_usd: number;
+  session_budget_usd: number;
+  reserved_usd: number;
+  available_usd: number;
+  models: {
+    id: string;
+    name: string;
+    note: string;
+    version: string;
+    workflow_version: string;
+  }[];
+};

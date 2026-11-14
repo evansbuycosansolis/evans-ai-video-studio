@@ -1,0 +1,694 @@
+{
+  "$defs": {
+    "AddAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "add_audio",
+          "title": "Type",
+          "type": "string"
+        },
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "media_id"
+      ],
+      "title": "AddAudio",
+      "type": "object"
+    },
+    "AddScene": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "add_scene",
+          "title": "Type",
+          "type": "string"
+        },
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "default": 4,
+          "maximum": 3600,
+          "minimum": 0.1,
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "media_id"
+      ],
+      "title": "AddScene",
+      "type": "object"
+    },
+    "AudioSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "maximum": 3600,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start"
+        },
+        "trim_in": {
+          "anyOf": [
+            {
+              "maximum": 3600,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trim In"
+        },
+        "duration": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "maximum": 3600,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Duration"
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Volume"
+        },
+        "fade_in": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fade In"
+        },
+        "fade_out": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fade Out"
+        }
+      },
+      "title": "AudioSettings",
+      "type": "object"
+    },
+    "DeleteScenes": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "delete_scenes",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids"
+      ],
+      "title": "DeleteScenes",
+      "type": "object"
+    },
+    "DuplicateScenes": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "duplicate_scenes",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids"
+      ],
+      "title": "DuplicateScenes",
+      "type": "object"
+    },
+    "GenerationProposal": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "propose_video_generation",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "motion_prompt": {
+          "maxLength": 2000,
+          "minLength": 3,
+          "title": "Motion Prompt",
+          "type": "string"
+        },
+        "model_id": {
+          "const": "wan2.2-ti2v-5b",
+          "default": "wan2.2-ti2v-5b",
+          "title": "Model Id",
+          "type": "string"
+        },
+        "frames": {
+          "default": 121,
+          "enum": [
+            49,
+            81,
+            121
+          ],
+          "title": "Frames",
+          "type": "integer"
+        },
+        "resolution": {
+          "default": "1280x704",
+          "enum": [
+            "640x352",
+            "1280x704",
+            "704x1280"
+          ],
+          "title": "Resolution",
+          "type": "string"
+        },
+        "seed": {
+          "default": 0,
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "type",
+        "scene_id",
+        "motion_prompt"
+      ],
+      "title": "GenerationProposal",
+      "type": "object"
+    },
+    "MatchMusic": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "match_music_duration",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "MatchMusic",
+      "type": "object"
+    },
+    "ReorderScenes": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "reorder_scenes",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids"
+      ],
+      "title": "ReorderScenes",
+      "type": "object"
+    },
+    "ReplaceSource": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "replace_source",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "media_id": {
+          "title": "Media Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "scene_id",
+        "media_id"
+      ],
+      "title": "ReplaceSource",
+      "type": "object"
+    },
+    "SetAudio": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "set_audio_settings",
+          "title": "Type",
+          "type": "string"
+        },
+        "clip_id": {
+          "title": "Clip Id",
+          "type": "string"
+        },
+        "settings": {
+          "$ref": "#/$defs/AudioSettings"
+        }
+      },
+      "required": [
+        "type",
+        "clip_id",
+        "settings"
+      ],
+      "title": "SetAudio",
+      "type": "object"
+    },
+    "SetDuration": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "set_scene_duration",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "duration_seconds": {
+          "maximum": 3600,
+          "minimum": 0.1,
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids",
+        "duration_seconds"
+      ],
+      "title": "SetDuration",
+      "type": "object"
+    },
+    "SetMotion": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "set_smart_motion",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "effect": {
+          "enum": [
+            "none",
+            "zoom_in",
+            "zoom_out",
+            "pan_left",
+            "pan_right"
+          ],
+          "title": "Effect",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids",
+        "effect"
+      ],
+      "title": "SetMotion",
+      "type": "object"
+    },
+    "SetProperties": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "set_scene_properties",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "transform": {
+          "$ref": "#/$defs/Transform"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids",
+        "transform"
+      ],
+      "title": "SetProperties",
+      "type": "object"
+    },
+    "SetTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "set_transition",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_ids": {
+          "items": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 500,
+          "minItems": 1,
+          "title": "Scene Ids",
+          "type": "array"
+        },
+        "transition": {
+          "enum": [
+            "none",
+            "fade"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "duration_seconds": {
+          "default": 0.4,
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "scene_ids",
+        "transition"
+      ],
+      "title": "SetTransition",
+      "type": "object"
+    },
+    "Transform": {
+      "additionalProperties": false,
+      "properties": {
+        "fit": {
+          "default": "contain",
+          "enum": [
+            "contain",
+            "cover"
+          ],
+          "title": "Fit",
+          "type": "string"
+        },
+        "zoom": {
+          "default": 1,
+          "maximum": 2,
+          "minimum": 1,
+          "title": "Zoom",
+          "type": "number"
+        }
+      },
+      "title": "Transform",
+      "type": "object"
+    },
+    "TrimScene": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "trim_scene",
+          "title": "Type",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "trim_in": {
+          "maximum": 3600,
+          "minimum": 0,
+          "title": "Trim In",
+          "type": "number"
+        },
+        "duration_seconds": {
+          "maximum": 3600,
+          "minimum": 0.1,
+          "title": "Duration Seconds",
+          "type": "number"
+        }
+      },
+      "required": [
+        "type",
+        "scene_id",
+        "trim_in",
+        "duration_seconds"
+      ],
+      "title": "TrimScene",
+      "type": "object"
+    },
+    "UndoAI": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "undo_last_ai_edit",
+          "title": "Type",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "title": "UndoAI",
+      "type": "object"
+    },
+    "UseGeneratedClip": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "use_generated_clip",
+          "title": "Type",
+          "type": "string"
+        },
+        "job_id": {
+          "title": "Job Id",
+          "type": "string"
+        },
+        "scene_id": {
+          "title": "Scene Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "job_id",
+        "scene_id"
+      ],
+      "title": "UseGeneratedClip",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "plan",
+        "clarification",
+        "unsupported",
+        "generation"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "message": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Message",
+      "type": "string"
+    },
+    "operations": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "add_audio": "#/$defs/AddAudio",
+            "add_scene": "#/$defs/AddScene",
+            "delete_scenes": "#/$defs/DeleteScenes",
+            "duplicate_scenes": "#/$defs/DuplicateScenes",
+            "match_music_duration": "#/$defs/MatchMusic",
+            "propose_video_generation": "#/$defs/GenerationProposal",
+            "reorder_scenes": "#/$defs/ReorderScenes",
+            "replace_source": "#/$defs/ReplaceSource",
+            "set_audio_settings": "#/$defs/SetAudio",
+            "set_scene_duration": "#/$defs/SetDuration",
+            "set_scene_properties": "#/$defs/SetProperties",
+            "set_smart_motion": "#/$defs/SetMotion",
+            "set_transition": "#/$defs/SetTransition",
+            "trim_scene": "#/$defs/TrimScene",
+            "undo_last_ai_edit": "#/$defs/UndoAI",
+            "use_generated_clip": "#/$defs/UseGeneratedClip"
+          },
+          "propertyName": "type"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/SetDuration"
+          },
+          {
+            "$ref": "#/$defs/SetMotion"
+          },
+          {
+            "$ref": "#/$defs/SetTransition"
+          },
+          {
+            "$ref": "#/$defs/DeleteScenes"
+          },
+          {
+            "$ref": "#/$defs/DuplicateScenes"
+          },
+          {
+            "$ref": "#/$defs/ReorderScenes"
+          },
+          {
+            "$ref": "#/$defs/ReplaceSource"
+          },
+          {
+            "$ref": "#/$defs/SetProperties"
+          },
+          {
+            "$ref": "#/$defs/TrimScene"
+          },
+          {
+            "$ref": "#/$defs/SetAudio"
+          },
+          {
+            "$ref": "#/$defs/MatchMusic"
+          },
+          {
+            "$ref": "#/$defs/AddScene"
+          },
+          {
+            "$ref": "#/$defs/AddAudio"
+          },
+          {
+            "$ref": "#/$defs/UndoAI"
+          },
+          {
+            "$ref": "#/$defs/GenerationProposal"
+          },
+          {
+            "$ref": "#/$defs/UseGeneratedClip"
+          }
+        ]
+      },
+      "maxItems": 100,
+      "title": "Operations",
+      "type": "array"
+    }
+  },
+  "required": [
+    "kind",
+    "message"
+  ],
+  "title": "DirectorReply",
+  "type": "object"
+}
